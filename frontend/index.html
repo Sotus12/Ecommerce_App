@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium E-Commerce Microservices App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-store text-primary me-2"></i>MicroShop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="nav-products">Products</a>
+                    </li>
+                    <li class="nav-item d-none" id="nav-user-info">
+                        <span class="nav-link text-light">Welcome, <span id="user-name"></span></span>
+                    </li>
+                    <li class="nav-item" id="nav-login">
+                        <button class="btn btn-outline-light ms-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+                    </li>
+                    <li class="nav-item" id="nav-register">
+                        <button class="btn btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+                    </li>
+                    <li class="nav-item d-none" id="nav-logout">
+                        <button class="btn btn-outline-danger ms-2" onclick="logout()">Logout</button>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <button class="btn btn-light position-relative" id="cart-btn" onclick="toggleCart()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        
+        <!-- Main Content Area -->
+        <div id="main-content">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold gradient-text">Discover Premium Products</h1>
+                <p class="lead text-muted">Powered by a scalable Microservices Architecture</p>
+            </div>
+
+            <!-- Products Section -->
+            <div class="row" id="product-list">
+                <!-- Products dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Cart View (Hidden by default) -->
+        <div id="cart-view" class="d-none">
+            <h2 class="mb-4"><i class="fas fa-shopping-cart text-primary me-2"></i>Your Cart</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body" id="cart-items-container">
+                            <p class="text-center text-muted">Your cart is empty.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 bg-light">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">Order Summary</h4>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <strong id="cart-subtotal">$0.00</strong>
+                            </div>
+                            <hr>
+                            <button class="btn btn-success w-100 py-2 fw-bold" id="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Success View (Hidden by default) -->
+        <div id="order-success-view" class="d-none text-center py-5">
+            <i class="fas fa-check-circle text-success" style="font-size: 5rem; margin-bottom: 20px;"></i>
+            <h2 class="display-5 fw-bold">Order Confirmed!</h2>
+            <p class="lead text-muted" id="order-success-msg">Your payment was successful. We'll send you a confirmation email shortly.</p>
+            <button class="btn btn-primary mt-3" onclick="showProducts()">Continue Shopping</button>
+        </div>
+
+        <!-- Service Status Section -->
+        <div class="mt-5 pt-5 border-top" id="service-status-section">
+            <h3 class="text-center mb-4">Microservices Health Dashboard</h3>
+            <div class="row g-3" id="service-status">
+                <!-- Status cards dynamically loaded here -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold fs-4">Welcome Back</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form id="login-form">
+                <div class="mb-3">
+                    <label class="form-label text-muted">Email address</label>
+                    <input type="email" class="form-control" id="login-email" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted">Password</label>
+                    <input type="password" class="form-control" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Login</button>
+                <div id="login-error" class="text-danger mt-2 text-center d-none"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold fs-4">Create an Account</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form id="register-form">
+                <div class="mb-3">
+                    <label class="form-label text-muted">Full Name</label>
+                    <input type="text" class="form-control" id="register-name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted">Email address</label>
+                    <input type="email" class="form-control" id="register-email" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted">Password</label>
+                    <input type="password" class="form-control" id="register-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Register</button>
+                <div id="register-error" class="text-danger mt-2 text-center d-none"></div>
+                <div id="register-success" class="text-success mt-2 text-center d-none">Registration successful! Please login.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="appToast" class="toast align-items-center text-white bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-message">
+                    Notification Message
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
